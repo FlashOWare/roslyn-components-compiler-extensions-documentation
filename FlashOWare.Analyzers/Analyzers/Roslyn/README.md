@@ -1,6 +1,5 @@
 # Category `Roslyn`
-
-A `Diagnostic` in the _Roslyn_-Category is a `Info`-Rule suggesting that the compiler applies a feature impacting the semantics of the syntax.
+A `Diagnostic` in the _Roslyn_-Category is an `Info`-Rule suggesting that the compiler applies a feature impacting the semantics of the syntax.
 
 ## Configuration
 
