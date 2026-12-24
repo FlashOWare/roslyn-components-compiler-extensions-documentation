@@ -4,7 +4,7 @@
 | --- | --- |
 | Rule ID | `FLASHOWARE0001` |
 | Title | Intercepted method invocation |
-| Message Format | Method invocation '{MethodInvocation}' is intercepted by method '{InterceptorMethod}' |
+| Message Format | Invoked method '{InvokedMethod}' is intercepted by method '{InterceptorMethod}' |
 | Category | [Roslyn](./README.md) |
 | Default Severity | `Info` |
 | Is enabled by default | Yes |
@@ -23,11 +23,11 @@ An _ASP.NET Core Web API (native AOT)_ App (_C#_) contains **Interceptors**:
 ```CSharp
 var builder = WebApplication.CreateSlimBuilder(args);
 
-builder.Services.AddOpenApi(); //FLASHOWARE0001: Method invocation 'AddOpenApi' is intercepted by method 'AddOpenApi'
+builder.Services.AddOpenApi(); //FLASHOWARE0001: Invoked method 'OpenApiServiceCollectionExtensions.AddOpenApi(IServiceCollection)' is intercepted by method 'GeneratedServiceCollectionExtensions.AddOpenApi(IServiceCollection)'
 
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello, World!") //FLASHOWARE0001: Method invocation 'MapGet' is intercepted by method 'MapGet0'
+app.MapGet("/", () => "Hello, World!") //FLASHOWARE0001: Invoked method 'EndpointRouteBuilderExtensions.MapGet(IEndpointRouteBuilder, string, Delegate)' is intercepted by method 'GeneratedRouteBuilderExtensionsCore.MapGet0(IEndpointRouteBuilder, string, Delegate)'
    .WithName("GetRoot");
 
 app.Run();
